@@ -1,0 +1,34 @@
+.DS_Store
+logs/
+tmp/
+mygame/errors/
+*.log
+dragonruby-macos/
+
+# DragonRuby distribution (don't redistribute the licensed engine)
+/dragonruby
+/dragonruby-httpd
+/dragonruby-publish
+/docs/
+/samples/
+/CHANGELOG-CURR.txt
+/CHANGELOG-PREV.txt
+/README.txt
+/VERSION.txt
+/eula.txt
+/open-source-licenses.txt
+/console-logo.png
+/dragonruby.png
+/dragonruby-controller.png
+/font.ttf
+/ctags-emacs
+/ctags-vim
+
+# Third-party art packs — not redistributed; see README for where to get them
+mygame/sprites/Mossy Tileset/
+mygame/sprites/Plant Animations/
+mygame/sprites/BlueWizard/
+mygame/sprites/Silly Lovecraft Monsters Pack/
+mygame/Slimes/SlimeGreen/
+mygame/Slimes/SlimeOrange/
+mygame/sprites/tileset/set.png
