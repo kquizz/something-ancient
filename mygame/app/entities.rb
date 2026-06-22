@@ -19,9 +19,18 @@ end
 class Spawner < Poi
   attr_reader :abilities
 
-  def initialize(x:, y:, w:, h:, minion:, every:, max:)
+  def initialize(x:, y:, w:, h:, minion:, every:, max:, always: false)
     super(x: x, y: y, w: w, h: h, text: nil)
+    @always = always
     @abilities = [SpawnMinions.new(minion: minion, every: every, max: max)]
+  end
+
+  def always?
+    @always
+  end
+
+  def direction
+    1
   end
 end
 
@@ -41,6 +50,7 @@ class Hazard
     'thorn_low.png'      => [0.03, 0.14, 0.95, 0.67]
   }
   DEFAULT_HITBOX = [0, 0, 1, 1]
+  SOLID_INSET = 12
 
   def initialize(x:, y:, w:, h:, path:)
     @x, @y = x, y
@@ -51,8 +61,15 @@ class Hazard
   end
 
   def collision_rect
-    fx, fy, fw, fh = @hitbox
+    fx, fy, fw, fh = @hitbox || HITBOX[@path.split('/').last] || DEFAULT_HITBOX
     { x: @x + fx * @w, y: @y + fy * @h, w: fw * @w, h: fh * @h }
+  end
+
+  # Slightly smaller than the damage rect, so an entity blocked flush against it
+  # still overlaps the damage rect and takes a hit (lands on / bonks the thorn).
+  def solid_rect
+    r = collision_rect
+    { x: r[:x] + SOLID_INSET, y: r[:y] + SOLID_INSET, w: r[:w] - 2 * SOLID_INSET, h: r[:h] - 2 * SOLID_INSET }
   end
 
   def render_for(camera)
@@ -168,9 +185,8 @@ class Enemy
     @direction *= -1 if level.on_cliff_edge?(self, intended_vx)
   end
 
-  def turn_at_wall_edge(level)
-    intended_vx = @speed * @direction
-    @direction *= -1 if level.on_wall_edge?(self, intended_vx)
+  def turn_at_wall_edge(_level)
+    @direction *= -1 if @blocked_horizontally
   end
 
   def update_movement(level)
@@ -238,12 +254,13 @@ class SpawnMinions
     @spawned = []
   end
 
-  def perform(enemy, world)
+  def perform(summoner, world)
     @spawned.reject!(&:defeated?)
     return if @max && @spawned.size >= @max
     return unless @last.nil? || world.tick_count - @last >= @every
     @last = world.tick_count
-    minion = @minion.new(x: enemy.x, y: enemy.y)
+    minion = @minion.new(x: summoner.x, y: summoner.y)
+    minion.direction = -summoner.direction
     @spawned << minion
     world.summon(minion)
   end

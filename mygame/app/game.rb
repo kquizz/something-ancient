@@ -83,7 +83,7 @@ class Game
         }
       end
     end
-    if chicken.gliding?
+    if chicken.gliding? && DEBUG
       args.outputs.labels << {
         x: 700, y: 500,
         text: "Glide",
@@ -168,7 +168,7 @@ class Game
 
   def resolve_spawners
     spawners.each do |spawner|
-      next unless world.on_screen?(spawner)
+      next unless spawner.always? || world.on_screen?(spawner)
       spawner.abilities.each { |ability| ability.perform(spawner, world) }
     end
   end

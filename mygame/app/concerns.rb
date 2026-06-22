@@ -4,7 +4,7 @@ module Physicsable
                 :gravity, :on_ground, :max_speed,
                 :current_number_of_jumps,
                 :moving_horizontally, :terminal_velocity_y,
-                :gliding_terminal_velocity_y
+                :gliding_terminal_velocity_y, :blocked_horizontally
 
   SPEED               = 10.0
   JUMP_SPEED          = 20.0
@@ -33,6 +33,7 @@ module Physicsable
     @direction                   = 1
     @gliding                     = false
     @can_glide                   = self.class::CAN_GLIDE
+    @blocked_horizontally        = false
   end
 
   def gliding?

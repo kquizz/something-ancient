@@ -6,6 +6,7 @@ mygame/errors/
 dragonruby-macos/
 
 # DragonRuby distribution (don't redistribute the licensed engine)
+/.dragonruby/
 /dragonruby
 /dragonruby-httpd
 /dragonruby-publish

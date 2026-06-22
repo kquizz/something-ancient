@@ -112,7 +112,8 @@ class Level
             h: (props['height'] || 128).to_i,
             minion: klass,
             every: (props['every'] || 300).to_i,
-            max: (props['max'] || 3).to_i
+            max: (props['max'] || 3).to_i,
+            always: props['always'].to_s == 'true'
           )
         elsif props['text']
           @pois << Poi.new(
@@ -287,23 +288,33 @@ class Level
     (left..right).each do |tx|
       (top_ty..bottom_ty).each do |ty|
         solid_shapes_at(tx, ty).each do |rect|
-          next if cx2 <= rect[:x] || cx1 >= rect[:x] + rect[:w]
-          next if cy2 <= rect[:y] || cy1 >= rect[:y] + rect[:h]
-
-          if axis == :x
-            if velocity > 0
-              best = rect if best.nil? || rect[:x] < best[:x]
-            elsif velocity < 0
-              best = rect if best.nil? || rect[:x] + rect[:w] > best[:x] + best[:w]
-            end
-          else
-            if velocity > 0
-              best = rect if best.nil? || rect[:y] < best[:y]
-            else
-              best = rect if best.nil? || (rect[:y] + rect[:h]) > (best[:y] + best[:h])
-            end
-          end
+          best = closer_blocker(best, rect, axis, velocity, cx1, cx2, cy1, cy2)
         end
+      end
+    end
+    @hazards.each do |hazard|
+      best = closer_blocker(best, hazard.solid_rect, axis, velocity, cx1, cx2, cy1, cy2)
+    end
+    best
+  end
+
+  # Returns whichever of `best`/`rect` is the nearer blocker in the direction of
+  # travel, or `best` unchanged if `rect` doesn't overlap the entity's AABB.
+  def closer_blocker(best, rect, axis, velocity, cx1, cx2, cy1, cy2)
+    return best if cx2 <= rect[:x] || cx1 >= rect[:x] + rect[:w]
+    return best if cy2 <= rect[:y] || cy1 >= rect[:y] + rect[:h]
+
+    if axis == :x
+      if velocity > 0
+        return rect if best.nil? || rect[:x] < best[:x]
+      elsif velocity < 0
+        return rect if best.nil? || rect[:x] + rect[:w] > best[:x] + best[:w]
+      end
+    else
+      if velocity > 0
+        return rect if best.nil? || rect[:y] < best[:y]
+      else
+        return rect if best.nil? || (rect[:y] + rect[:h]) > (best[:y] + best[:h])
       end
     end
     best

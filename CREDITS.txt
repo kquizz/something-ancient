@@ -1,0 +1,35 @@
+CREDITS
+=======
+
+Engine
+------
+DragonRuby Game Toolkit — https://dragonruby.org
+
+Code & game design
+------------------
+Kevin Quillen
+
+Art
+---
+Player character ("cucco")
+    The Legend of Zelda: A Link to the Past (c) Nintendo.
+    Sprite rip credited to Random Talking Bush & Dazz (The Spriters Resource).
+    Placeholder hero art — not original to this project.
+
+Terrain, decorations & thorn hazards — "Mossy Cavern"
+    by Maaot — https://maaot.itch.io/mossy-cavern
+
+Tentacle, Cthuling, Princess & Dog — "Silly Lovecraft Monsters Pack"
+    by Doppelmulti — https://doppelmulti.itch.io
+    Used under the pack's license (credit required).
+
+Slime
+    Part of "Mossy Cavern" by Maaot — https://maaot.itch.io/mossy-cavern
+
+Notes
+-----
+Third-party art is NOT redistributed in this repository (see .gitignore).
+The shipped/playable build bundles these assets in compiled form, which the
+above licenses permit; the raw asset files are not distributed separately.
+
+LLMs were used for debugging & code suggestions. 

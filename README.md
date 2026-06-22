@@ -3,6 +3,19 @@
 A small 2D platformer built with [DragonRuby](https://dragonruby.org/). You play a
 chicken, you stomp Lovecraftian monsters, you try not to die.
 
+## How to play
+
+- **← / →** to move, **Space** to jump.
+- Hold **Space** in mid-air to **glide**.
+- **Stomp** enemies from above to hurt them. Touch one from the side and *you* take the hit — you've got three hearts (with a moment of mercy after each one).
+- The thorns are solid *and* they bite, so mind your landings.
+
+Find the **Princess** and stomp her three times to win. She floats, and she keeps calling in dogs, so don't take your time. Beat her and press **Space** to go again.
+
+## Running it
+
+This is the `mygame/` folder of a DragonRuby project. Drop it into a DragonRuby engine folder (with the art in place — see below) and run `./dragonruby` from the engine root. The in-game console (backtick) takes `$gtk.reset` to restart the level.
+
 ## Getting the art
 
 The sprite packs aren't included in this repo — their licenses don't allow
@@ -21,9 +34,8 @@ talented people put their work out into the world for others to build on. Thank 
 The backbone of the whole look:
 
 - the mossy tileset the levels are built from
-- the animated plants
-- the blue wizard
-- the green and orange slimes
+- the thorn hazards
+- the slime
 
 Used under the pack's license (free and commercial use, modification allowed).
 

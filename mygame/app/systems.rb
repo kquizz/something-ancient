@@ -49,6 +49,7 @@ class PhysicsEngine
 
   def apply_physics(entity)
     entity.on_ground = false
+    entity.blocked_horizontally = false
     entity.velocity_y -= entity.gravity
     entity.velocity_y = [entity.velocity_y, terminal_velocity_y(entity) ].max
 
@@ -65,6 +66,7 @@ class PhysicsEngine
     if hit && !step_up(entity, hit)
       entity.x = entity.velocity_x > 0 ? hit[:x] - entity.w : hit[:x] + hit[:w]
       entity.velocity_x = 0
+      entity.blocked_horizontally = true
     end
 
     entity.y += entity.velocity_y
